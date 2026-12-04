@@ -18,7 +18,10 @@ const ENTRY_FILE = join(HERE, "entry.txt");
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const OUTPUT_FILE = join(OUTPUT_DIR, "entry.txt");
 
-const raw = readFileSync(ENTRY_FILE, "utf8");
+let raw = readFileSync(ENTRY_FILE, "utf8");
+// A UTF-8 byte-order mark is an encoding artifact, not part of the
+// headline: strip one leading BOM so the entry starts with its first word.
+if (raw.charCodeAt(0) === 0xfeff) raw = raw.slice(1);
 // entry.txt is one line; drop only the file's own trailing newline.
 const ENTRY = raw.replace(/[\r\n]+$/, "");
 

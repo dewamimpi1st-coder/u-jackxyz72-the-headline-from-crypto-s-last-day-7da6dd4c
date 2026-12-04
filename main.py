@@ -29,6 +29,10 @@ def output_path() -> str:
 def load_entry() -> str:
     with open(entry_path(), "r", encoding="utf-8", newline="") as fh:
         raw = fh.read()
+    # A UTF-8 byte-order mark is an encoding artifact, not part of the
+    # headline: strip one leading BOM so the entry starts with its first word.
+    if raw.startswith("\ufeff"):
+        raw = raw[1:]
     # entry.txt is one line; drop only the file's own trailing newline.
     entry = raw.rstrip("\r\n")
     if not 1 <= len(entry) <= MAX_CHARS:
